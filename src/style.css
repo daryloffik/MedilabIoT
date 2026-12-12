@@ -1,0 +1,188 @@
+/* shortcut: fonts come from Google's CDN, self-host them if the station must run offline */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap');
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Dark theme follows the .dark class on <html>, set by useColorMode in App.vue. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', var(--font-sans);
+  --font-mono: 'Source Code Pro', ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-solid: var(--info-solid);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-solid: var(--success-solid);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-solid: var(--warning-solid);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-danger-solid: var(--danger-solid);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-mid: var(--brand-mid);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Color usage rules: see DESIGN.md */
+:root {
+  --radius: 0.5rem;
+  /* Login screen only. The brand-* blues are the same in both themes. */
+  --brand-deep: #002238;
+  --brand-mid: #006194;
+  --brand-light: #38bdf8;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #006194;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --subtle-foreground: #64748b;
+  --accent: #f1f5f9;
+  --accent-foreground: #0f172a;
+  --info: #e0f2fe;
+  --info-foreground: #003351;
+  --info-solid: #0284c7;
+  --success: #ccfbf1;
+  --success-foreground: #115e59;
+  --success-solid: #0d9488;
+  --warning: #fef3c7;
+  --warning-foreground: #78350f;
+  --warning-solid: #f59e0b;
+  --danger: #fee2e2;
+  --danger-foreground: #7f1d1d;
+  --danger-solid: #ef4444;
+  --destructive: #ba1a1a;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #0284c7;
+  --chart-1: #0284c7;
+  --chart-2: #0d9488;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #475569;
+  --sidebar-primary: #006194;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0f2fe;
+  --sidebar-accent-foreground: #003351;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #0284c7;
+}
+
+/* Derived from the light palette: no dark mock-up exists. */
+.dark {
+  color-scheme: dark;
+  --background: #0b1120;
+  --foreground: #f1f5f9;
+  --card: #0f172a;
+  --card-foreground: #f1f5f9;
+  --popover: #1e293b;
+  --popover-foreground: #f1f5f9;
+  --primary: #7cc4f0;
+  --primary-foreground: #00253c;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #b6c2d4;
+  --subtle-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --info: #0c3350;
+  --info-foreground: #cde9fd;
+  --info-solid: #38bdf8;
+  --success: #0f3b37;
+  --success-foreground: #99f6e4;
+  --success-solid: #14b8a6;
+  --warning: #3f2d0c;
+  --warning-foreground: #fde68a;
+  --warning-solid: #f59e0b;
+  --danger: #471a1e;
+  --danger-foreground: #fecaca;
+  --danger-solid: #f87171;
+  --destructive: #f87171;
+  --border: #29374d;
+  --input: #3a4a63;
+  --ring: #38bdf8;
+  --chart-1: #0284c7;
+  --chart-2: #0d9488;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #b6c2d4;
+  --sidebar-primary: #7cc4f0;
+  --sidebar-primary-foreground: #00253c;
+  --sidebar-accent: #0c3350;
+  --sidebar-accent-foreground: #cde9fd;
+  --sidebar-border: #29374d;
+  --sidebar-ring: #38bdf8;
+}
+
+@utility bg-brand-mesh {
+  background:
+    radial-gradient(60% 42% at 32% 20%, var(--brand-light), transparent 70%),
+    radial-gradient(55% 45% at 95% 48%, var(--brand-light), transparent 72%),
+    radial-gradient(90% 70% at 10% 100%, var(--brand-deep), transparent 75%),
+    var(--brand-mid);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+  }
+  table {
+    @apply tabular-nums;
+  }
+  ::selection {
+    @apply bg-info text-info-foreground;
+  }
+}
